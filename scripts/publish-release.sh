@@ -520,8 +520,6 @@ publish_public_repo() {
 
   if ! gh repo view "$RELEASE_REPO" >/dev/null 2>&1; then
     gh repo create "$RELEASE_REPO" --public --description "${PRODUCT_NAME} 发布页" --disable-wiki --disable-issues
-  else
-    gh repo edit "$RELEASE_REPO" --description "${PRODUCT_NAME} 发布页"
   fi
 
   local tmp_repo
