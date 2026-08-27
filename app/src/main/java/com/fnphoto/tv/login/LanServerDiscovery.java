@@ -103,7 +103,7 @@ public final class LanServerDiscovery {
             executor.shutdownNow();
         }
 
-        found.sort((a, b) -> {
+        Collections.sort(found, (a, b) -> {
             int byPort = Integer.compare(portPriority(a.port), portPriority(b.port));
             if (byPort != 0) return byPort;
             return a.host.compareTo(b.host);
